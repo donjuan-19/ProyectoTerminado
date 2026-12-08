@@ -118,6 +118,16 @@
             android:layout_height="wrap_content"
             android:text="Ver productos de Firebase" />
 
+        <Button
+            android:id="@+id/btnAbrirFirebaseWeb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="#0EA5E9"
+            android:text="Abrir base de datos Firebase"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
         <!-- FILTRO DE ESTADO -->
         <TextView
             android:layout_width="match_parent"

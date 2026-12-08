@@ -1,6 +1,7 @@
 package com.example.sistemadebodega;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -64,7 +65,7 @@ public class ProductosActivity extends AppCompatActivity {
                     new ScanContract(),
                     this::procesarCodigoEscaneado
             );
-    private Button btnSubirFirebase, btnCargarFirebase;
+    private Button btnSubirFirebase, btnCargarFirebase, btnAbrirFirebaseWeb;
 
 
     @Override
@@ -78,9 +79,14 @@ public class ProductosActivity extends AppCompatActivity {
         spFiltroEstado = findViewById(R.id.spFiltroEstado);
         btnSubirFirebase = findViewById(R.id.btnSubirFirebase);
         btnCargarFirebase = findViewById(R.id.btnCargarFirebase);
+        btnAbrirFirebaseWeb = findViewById(R.id.btnAbrirFirebaseWeb);
         MqttHelper.getInstance().conectar();
         btnSubirFirebase.setOnClickListener(v -> subirProductosAFirebase());
         btnCargarFirebase.setOnClickListener(v -> cargarProductosDeFirebase());
+        btnAbrirFirebaseWeb.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://bodega-39224-default-rtdb.firebaseio.com/"));
+            startActivity(intent);
+        });
 
         Button btnRegistrarProducto =
                 findViewById(R.id.btnRegistrarProducto);
